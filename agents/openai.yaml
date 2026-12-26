@@ -1,0 +1,4 @@
+interface:
+  display_name: "新闻核验 · Horizon"
+  short_description: "按事件合并中外报道，追溯首发与独立证据，标注争议、修正和盲区"
+  default_prompt: "用 $news-radar 扫描过去 24 小时的新闻，先看旧闻有没有改判，再查证今天最重要的新进展，给我一份五分钟中文简报。"
