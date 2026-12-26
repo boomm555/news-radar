@@ -39,6 +39,10 @@ tech|ScienceDaily|https://www.sciencedaily.com/rss/top/science.xml
 tech|IT之家|https://www.ithome.com/rss/
 tech|少数派|https://sspai.com/feed
 tech|GitHub Blog|https://blog.github.com/feed/
+tech|量子位|https://www.qbitai.com/feed
+tech|InfoQ 中文|https://www.infoq.cn/feed
+tech|Solidot|https://www.solidot.org/index.rss
+tech|开源中国|https://www.oschina.net/news/rss
 forum|Hacker News|https://news.ycombinator.com/rss
 forum|V2EX|https://www.v2ex.com/index.xml
 check|Snopes|https://www.snopes.com/feed/
@@ -58,9 +62,14 @@ def canonical(url):
         if u.scheme not in ('http','https') or not u.hostname or u.username is not None or u.password is not None:
             return ''
         if len(url)>3000 or re.search(r'[\x00-\x20\\]', url): return ''
-        _ = u.port
-        parts = [part for part in u.query.split('&') if not re.match(r'^(?:utm_\w+|fbclid|gclid|mc_cid|mc_eid)=',part,re.I)]
-        return parse.urlunsplit((u.scheme,u.netloc.lower(),u.path or '/','&'.join(parts),u.fragment))
+        port = u.port
+        host = u.hostname.lower()
+        if ':' in host: host = f'[{host}]'
+        if port and port != (443 if u.scheme == 'https' else 80): host = f'{host}:{port}'
+        parts = [part for part in u.query.split('&') if part and not re.match(r'^(?:utm_\w+|fbclid|gclid|mc_cid|mc_eid)=',part,re.I)]
+        # Fragment only locates a position inside the same document; dropping it
+        # lets the same article shared with different anchors deduplicate.
+        return parse.urlunsplit((u.scheme,host,u.path or '/','&'.join(sorted(parts)),''))
     except ValueError:
         return ''
 

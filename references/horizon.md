@@ -13,7 +13,7 @@ python -B scripts/bridge.py show work/window.json --match 预算 budget 予算
 python -B scripts/bridge.py show work/window.json --ids 12 34
 ```
 
-运行 bridge.py 时只有 scan 主动联网。默认采集 30 个 RSS。--hn 增加 Hacker News 接口和抽样评论。--groups 可选 china world official tech forum check。--topic "public topic" 按需增加 Google News 与 GDELT 查询，--topic-only 可跳过 RSS。只传可公开的主题词，避开个人信息、未公开材料和敏感调查原文。GDELT 限流、订阅空窗或跳转失败时保留缺口，用可用公开搜索补查当地信源、原文与反证。无时区或不确定的 RSS 时间可能被略去，GDELT 时间代表收录。用本地时区裁剪用户指定窗口。
+运行 bridge.py 时只有 scan 主动联网。默认采集 34 个 RSS。--hn 增加 Hacker News 接口和抽样评论。--groups 可选 china world official tech forum check。--topic "public topic" 按需增加 Google News 与 GDELT 查询，--topic-only 可跳过 RSS。只传可公开的主题词，避开个人信息、未公开材料和敏感调查原文。GDELT 限流、订阅空窗或跳转失败时保留缺口，用可用公开搜索补查当地信源、原文与反证。无时区或不确定的 RSS 时间可能被略去，GDELT 时间代表收录。用本地时区裁剪用户指定窗口。
 
 show 的 --limit 指每个渠道显示上限，不传则显示全部标题。--ids 返回正文节选、评论与全部同链接出处。不要把订阅摘要归纳成独立实证。高频媒体同源多栏目应合并考虑。抽样简报先覆盖所有组，再用关键词查异常、新数字和更正，说明抽样。需要全面筛选时按批浏览全部候选。总量与有效覆盖须区分。
 

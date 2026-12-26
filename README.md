@@ -21,7 +21,7 @@
 | 环境 | 可用能力 |
 | --- | --- |
 | 能阅读文字和搜索网页 | 按规则找原件、查反例、比较报道和标记不确定性 |
-| Python 3.10 以上，无第三方依赖 | `python scripts/radar.py --list` 可查看 30 个公开 RSS 入口，另支持采集和导出 OPML |
+| Python 3.10 以上，无第三方依赖 | `python scripts/radar.py --list` 可查看 34 个公开 RSS 入口，另支持采集和导出 OPML |
 | Python 3.12 和随附依赖 | Horizon 采集、链接合并、按会话提供的事件分组筛选、按需留档和本地历史检索 |
 
 增强模式建议使用独立的 Python 3.12 虚拟环境。激活后从仓库根目录运行下列命令。
@@ -31,11 +31,11 @@ python -m pip install --require-hashes -r scripts/requirements.txt
 python -B scripts/bridge.py doctor
 ```
 
-[操作说明](references/horizon.md)涵盖采集、候选分组和复查。[信源清单](references/sources.md)、[核查细则](references/verify.md)、[成稿检查](references/report.md)和[方法依据](references/basis.md)也可单独阅读。
+[操作说明](references/horizon.md)涵盖采集、候选分组和复查。每天 2–3 条的个人简报见[个人早报模式](references/briefing.md)。[信源清单](references/sources.md)、[核查细则](references/verify.md)、[成稿检查](references/report.md)和[方法依据](references/basis.md)也可单独阅读。
 
 ## 数据与边界
 
 - RSS、Hacker News、Google News 和 GDELT 只提供线索，可能出现限流、空窗或截断。专题查询会把关键词发送给相应服务，请只使用公开信息。
 - 语义分组、优先级、原件复核和来源独立性判断由当前助手完成。脚本能检查已标注的来源和重复网址，无法自动证明事实。无需另配模型密钥。
 - 公开版没有个人简报或检索记录。只有显式执行入库才会另存 Markdown 和 JSON。默认档案位于运行环境的 `~/.news-radar/library`，可用 `--library` 指定其他目录。聊天记录按各平台自身设置管理。
-- 复用 [Thysrael/Horizon](https://github.com/Thysrael/Horizon/tree/2d6241af18d6ee4a6e1064cf9f636c4035e6dea7) 的部分原始模块。对应版权与 MIT 许可见 [engine/horizon/LICENSE](engine/horizon/LICENSE)。请通过本仓库的脚本调用，子目录不包含上游完整应用。
+- 本项目以 [MIT 许可](LICENSE) 发布。复用 [Thysrael/Horizon](https://github.com/Thysrael/Horizon/tree/2d6241af18d6ee4a6e1064cf9f636c4035e6dea7) 的部分原始模块。对应版权与 MIT 许可见 [engine/horizon/LICENSE](engine/horizon/LICENSE)。请通过本仓库的脚本调用，子目录不包含上游完整应用。
